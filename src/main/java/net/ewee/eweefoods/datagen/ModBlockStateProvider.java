@@ -37,6 +37,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         blockWithItem(ModBlocks.SEA_SALT_BlOCK);
         blockWithItem(ModBlocks.SALT_BlOCK);
 
+        customLamp();
+        dryingRack();
 
         makeCrop(((CropBlock) ModBlocks.RICE_CROP.get()), RiceCropBlock.AGE, "rice_crop_stage","rice_crop_stage");
         makeCrop(((CropBlock) ModBlocks.ONION_CROP.get()), OnionCropBlock.AGE, "onion_crop_stage","onion_crop_stage");
@@ -115,5 +117,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.SALT_LAMP.get(), models().singleTexture("salt_lamp",
                 ResourceLocation.fromNamespaceAndPath(EweeFoods.MOD_ID, "block/salt_lamp_on"),
                 ResourceLocation.fromNamespaceAndPath(EweeFoods.MOD_ID, "block/salt_lamp_on")));
+    }
+
+    private void dryingRack(){
+        getVariantBuilder(ModBlocks.DRYING_RACK.get()).forAllStates(blockState ->{
+            return new ConfiguredModel[]{new ConfiguredModel(models().singleTexture("drying_rack_gen",
+                    ResourceLocation.fromNamespaceAndPath(EweeFoods.MOD_ID, "block/drying_rack"),
+                    ResourceLocation.fromNamespaceAndPath(EweeFoods.MOD_ID, "block/drying_rack")))};
+        });
+
+        simpleBlockItem(ModBlocks.DRYING_RACK.get(), models().singleTexture("drying_rack_gen",
+                ResourceLocation.fromNamespaceAndPath(EweeFoods.MOD_ID, "block/drying_rack"),
+                ResourceLocation.fromNamespaceAndPath(EweeFoods.MOD_ID, "block/drying_rack")));
     }
 }
