@@ -109,6 +109,8 @@ public class ModBlocks {
 
 
 
+    public static final DeferredBlock<Block> DRYING_RACK = registerBlock("drying_rack",
+            () -> new DryingRackBlock(BlockBehaviour.Properties.of().noOcclusion()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block){
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
