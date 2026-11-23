@@ -10,6 +10,7 @@ import net.ewee.eweefoods.item.ModItems;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.ewee.eweefoods.recipe.ModRecipes;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -51,6 +52,8 @@ public class EweeFoods {
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
 
         ModBlockEntities.register(modEventBus);
+
+        ModRecipes.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
