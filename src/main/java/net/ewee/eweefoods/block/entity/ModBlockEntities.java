@@ -18,7 +18,7 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("drying_rack_be", () -> BlockEntityType.Builder.of(
                     DryingRackBlockEntity::new, ModBlocks.DRYING_RACK.get()).build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AppleLeavesBlockEntity>> APPLE_LEAVES =
+    public static final Supplier<BlockEntityType<AppleLeavesBlockEntity>> APPLE_LEAVES =
             BLOCK_ENTITIES.register("apple_leaves", () -> BlockEntityType.Builder.of(
                 AppleLeavesBlockEntity::new, ModBlocks.APPLE_LEAVES.get()).build(null));
 
