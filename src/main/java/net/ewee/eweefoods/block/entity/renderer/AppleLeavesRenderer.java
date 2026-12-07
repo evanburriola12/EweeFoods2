@@ -1,4 +1,4 @@
-package net.ewee.eweefoods.client.renderer;
+package net.ewee.eweefoods.block.entity.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;

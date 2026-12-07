@@ -2,8 +2,7 @@ package net.ewee.eweefoods;
 
 import net.ewee.eweefoods.block.entity.ModBlockEntities;
 import net.ewee.eweefoods.block.ModBlocks;
-import net.ewee.eweefoods.client.ClientModEvents;
-import net.ewee.eweefoods.block.entity.ModBlockEntities;
+import net.ewee.eweefoods.block.entity.renderer.AppleLeavesRenderer;
 import net.ewee.eweefoods.block.entity.renderer.DryingRackBlockEntityRenderer;
 import net.ewee.eweefoods.item.ModCreativeModeTabs;
 import net.ewee.eweefoods.item.ModItems;
@@ -16,10 +15,7 @@ import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.ewee.eweefoods.recipe.ModRecipes;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -60,7 +56,6 @@ public class EweeFoods {
         ModCreativeModeTabs.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
-        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
 
         ModBlockEntities.register(modEventBus);
 
@@ -71,11 +66,6 @@ public class EweeFoods {
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
-
-
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            ClientModEvents.register(modEventBus);
-        }
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -106,6 +96,7 @@ public class EweeFoods {
         @SubscribeEvent
         public static void registerBER(EntityRenderersEvent.RegisterRenderers event){
             event.registerBlockEntityRenderer(ModBlockEntities.DRYING_RACK_BE.get(), DryingRackBlockEntityRenderer::new);
+            event.registerBlockEntityRenderer(ModBlockEntities.APPLE_LEAVES.get(), AppleLeavesRenderer::new);
         }
 
 
